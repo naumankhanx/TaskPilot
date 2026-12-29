@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="18sp" android:padding="8dp" />
+
+    <ListView android:id="@+id/tasks" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@+id/add" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Add task" />
+        <Button android:id="@+id/plan" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Plan a goal" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@+id/reschedule" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Reschedule" />
+        <Button android:id="@+id/assistant" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Assistant" />
+        <Button android:id="@+id/logout" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Log out" />
+    </LinearLayout>
+</LinearLayout>

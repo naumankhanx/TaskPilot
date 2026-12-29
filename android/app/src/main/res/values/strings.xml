@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TaskPilot</string>
+    <!-- Change to your laptop's IP address. Keep the slash at the end. -->
+    <string name="api_url">http://192.168.100.22:8000/</string>
+</resources>

@@ -5,9 +5,12 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -26,7 +29,17 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         setContentView(R.layout.activity_main);
         api = Net.api(this);
-        rows = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, new ArrayList<>());
+        rows = new ArrayAdapter<String>(this, R.layout.row_task, R.id.row_text, new ArrayList<>()) {
+            @Override
+            public View getView(int position, View recycled, ViewGroup parent) {
+                View row = super.getView(position, recycled, parent);
+                Api.Task task = tasks.get(position);
+                int color = "completed".equals(task.status) ? R.color.muted
+                        : task.overdue ? R.color.danger : R.color.text;
+                ((TextView) row.findViewById(R.id.row_text)).setTextColor(getContext().getColor(color));
+                return row;
+            }
+        };
         ListView list = findViewById(R.id.tasks);
         list.setAdapter(rows);
         list.setOnItemClickListener((parent, view, position, id) -> options(tasks.get(position)));
@@ -36,6 +49,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.progress).setOnClickListener(v -> Progress.show(this, api));
         findViewById(R.id.settings).setOnClickListener(v -> settings());
         findViewById(R.id.reschedule).setOnClickListener(v -> reschedule());
+        Reminder.schedule(this);
         findViewById(R.id.logout).setOnClickListener(v -> {
             Net.saveToken(this, null);
             startActivity(new Intent(this, LoginActivity.class));
@@ -51,6 +65,7 @@ public class MainActivity extends Activity {
 
     private void load() {
         Net.send(this, api.tasks(), result -> {
+            Reminder.remember(this, result);
             tasks.clear();
             tasks.addAll(result);
             rows.clear();
@@ -148,10 +163,26 @@ public class MainActivity extends Activity {
             View form = getLayoutInflater().inflate(R.layout.dialog_settings, null);
             fill(form, R.id.setting_minutes, String.valueOf(user.daily_available_minutes));
             fill(form, R.id.setting_timezone, user.timezone);
+            CheckBox remind = (CheckBox) form.findViewById(R.id.reminder_on);
+            remind.setChecked(Reminder.enabled(this));
+            fill(form, R.id.reminder_hour, String.valueOf(Reminder.hour(this)));
+            form.findViewById(R.id.reminder_test).setOnClickListener(v -> {
+                Reminder.askPermission(this);
+                Reminder.show(this, true);
+            });
+            ScrollView scroll = new ScrollView(this);
+            scroll.addView(form);
             new AlertDialog.Builder(this)
                     .setTitle("Settings")
-                    .setView(form)
+                    .setView(scroll)
                     .setPositiveButton("Save", (d, w) -> {
+                        int hour = number(textOf(form, R.id.reminder_hour));
+                        if (hour < 0 || hour > 23) {
+                            Net.toast(this, "Not saved. Enter a reminder hour from 0 to 23.");
+                            return;
+                        }
+                        Reminder.save(this, remind.isChecked(), hour);
+                        if (remind.isChecked()) Reminder.askPermission(this);
                         int minutes = number(textOf(form, R.id.setting_minutes));
                         if (minutes < 15 || minutes > 960) {
                             Net.toast(this, "Not saved. Enter 15 to 960 minutes.");

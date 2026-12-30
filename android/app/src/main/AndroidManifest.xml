@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="false"
         android:label="@string/app_name"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:theme="@style/AppTheme">
 
         <activity
             android:name=".LoginActivity"
@@ -19,5 +21,11 @@
         <activity android:name=".MainActivity" android:configChanges="orientation|screenSize|keyboardHidden" />
         <activity android:name=".PlanActivity" android:configChanges="orientation|screenSize|keyboardHidden" />
         <activity android:name=".ChatActivity" android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <receiver android:name=".Reminder" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

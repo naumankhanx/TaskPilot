@@ -16,13 +16,13 @@
             android:hint="Deadline (YYYY-MM-DD)" android:inputType="date" />
         <EditText android:id="@+id/minutes" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:hint="Minutes per day" android:inputType="number" />
-        <Button android:id="@+id/generate" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <Button style="@style/AppButton" android:id="@+id/generate" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="Generate plan" />
         <TextView android:id="@+id/notes" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:padding="8dp" />
         <LinearLayout android:id="@+id/proposed" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:orientation="vertical" />
-        <Button android:id="@+id/approve" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <Button style="@style/AppButton" android:id="@+id/approve" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="Approve and save" android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

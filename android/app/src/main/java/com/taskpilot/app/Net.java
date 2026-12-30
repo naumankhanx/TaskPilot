@@ -33,6 +33,7 @@ final class Net {
     }
 
     static void saveToken(Context context, String token) {
+        if (token == null) Reminder.forgetTasks(context);
         context.getSharedPreferences("session", Context.MODE_PRIVATE).edit().putString("token", token).apply();
     }
 

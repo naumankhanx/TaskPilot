@@ -10,15 +10,20 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Plan your goals, one day at a time." android:gravity="center"
+            android:textSize="20sp" android:textColor="@color/primary" android:paddingTop="32dp"
+            android:paddingBottom="24dp" />
+
         <EditText android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:hint="Name (new account only)" android:inputType="textPersonName" />
         <EditText android:id="@+id/email" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:hint="Email" android:inputType="textEmailAddress" />
         <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:hint="Password (8 or more characters)" android:inputType="textPassword" />
-        <Button android:id="@+id/login" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <Button style="@style/AppButton" android:id="@+id/login" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="Log in" />
-        <Button android:id="@+id/register" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <Button style="@style/AppButton" android:id="@+id/register" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="Create account" />
     </LinearLayout>
 </ScrollView>

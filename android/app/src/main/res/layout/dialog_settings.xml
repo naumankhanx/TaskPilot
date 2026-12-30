@@ -13,4 +13,13 @@
     <EditText android:id="@+id/setting_timezone" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:inputType="text" />
 
+    <CheckBox android:id="@+id/reminder_on" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Daily reminder" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Reminder hour (0 to 23, for example 9 or 20)" />
+    <EditText android:id="@+id/reminder_hour" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="number" />
+
+    <Button style="@style/AppButton" android:id="@+id/reminder_test" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Test reminder now" />
 </LinearLayout>

@@ -9,6 +9,7 @@ import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
 import retrofit2.http.Path;
 
 /** The backend endpoints and the JSON shapes. Field names match the server. */
@@ -25,6 +26,11 @@ public interface Api {
         String due_date;
         String scheduled_date;
         boolean overdue;
+    }
+
+    class User {
+        int daily_available_minutes;
+        String timezone;
     }
 
     class PlanTask {
@@ -74,7 +80,11 @@ public interface Api {
     @POST("auth/register") Call<Token> register(@Body Map<String, Object> body);
     @POST("auth/login") Call<Token> login(@Body Map<String, Object> body);
 
+    @GET("auth/me") Call<User> me();
+    @PUT("auth/me/preferences") Call<User> savePreferences(@Body Map<String, Object> body);
+
     @GET("tasks") Call<List<Task>> tasks();
+    @PUT("tasks/{id}") Call<Task> updateTask(@Path("id") int id, @Body Map<String, Object> body);
     @POST("tasks") Call<Task> addTask(@Body Map<String, Object> body);
     @PATCH("tasks/{id}/complete") Call<Task> complete(@Path("id") int id);
     @DELETE("tasks/{id}") Call<Void> delete(@Path("id") int id);

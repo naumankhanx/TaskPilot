@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.add).setOnClickListener(v -> addTask());
         findViewById(R.id.plan).setOnClickListener(v -> startActivity(new Intent(this, PlanActivity.class)));
         findViewById(R.id.assistant).setOnClickListener(v -> startActivity(new Intent(this, ChatActivity.class)));
+        findViewById(R.id.progress).setOnClickListener(v -> Progress.show(this, api));
         findViewById(R.id.settings).setOnClickListener(v -> settings());
         findViewById(R.id.reschedule).setOnClickListener(v -> reschedule());
         findViewById(R.id.logout).setOnClickListener(v -> {

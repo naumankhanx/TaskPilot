@@ -26,11 +26,17 @@ public interface Api {
         String due_date;
         String scheduled_date;
         boolean overdue;
+        String completed_at;
     }
 
     class User {
         int daily_available_minutes;
         String timezone;
+    }
+
+    class Goal {
+        String title;
+        int progress_percent;
     }
 
     class PlanTask {
@@ -82,6 +88,8 @@ public interface Api {
 
     @GET("auth/me") Call<User> me();
     @PUT("auth/me/preferences") Call<User> savePreferences(@Body Map<String, Object> body);
+
+    @GET("goals") Call<List<Goal>> goals();
 
     @GET("tasks") Call<List<Task>> tasks();
     @PUT("tasks/{id}") Call<Task> updateTask(@Path("id") int id, @Body Map<String, Object> body);

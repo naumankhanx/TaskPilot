@@ -5,9 +5,9 @@ FastAPI backend and a Java Android app.
 
 ## Screenshots
 
-| Tasks | Plan a goal | Assistant | Progress |
+| Tasks | Add task | Progress | Schedule |
 |---|---|---|---|
-| <img src="screenshots/tasks.png" width="200"> | <img src="screenshots/plan.png" width="200"> | <img src="screenshots/assistant.png" width="200"> | <img src="screenshots/progress.png" width="200"> |
+| <img src="screenshots/tasks.png" width="200"> | <img src="screenshots/add-task.png" width="200"> | <img src="screenshots/progress.png" width="200"> | <img src="screenshots/schedule.png" width="200"> |
 
 ## Features
 

@@ -3,6 +3,12 @@
 A task planner: describe a goal, review the AI's plan, approve it, and track the tasks.
 FastAPI backend and a Java Android app.
 
+## Screenshots
+
+| Tasks | Plan a goal | Assistant | Progress |
+|---|---|---|---|
+| <img src="screenshots/tasks.png" width="200"> | <img src="screenshots/plan.png" width="200"> | <img src="screenshots/assistant.png" width="200"> | <img src="screenshots/progress.png" width="200"> |
+
 ## Features
 
 - Register and log in (hashed passwords, login tokens, users see only their own data)

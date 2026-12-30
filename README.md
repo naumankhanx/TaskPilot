@@ -1,15 +1,15 @@
-## Demo
 
-
-
-https://github.com/user-attachments/assets/c360f52f-a092-49a4-94f2-b895151b8a18
 
 
 # TaskPilot
 
 A task planner: describe a goal, review the AI's plan, approve it, and track the tasks.
 FastAPI backend and a Java Android app.
+## Demo
 
+
+
+https://github.com/user-attachments/assets/c360f52f-a092-49a4-94f2-b895151b8a18
 ## Screenshots
 
 | Tasks | Add task | Progress | Schedule |
